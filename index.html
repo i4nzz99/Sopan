@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TokoKeren - Situs Belanja Online Aman</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 flex flex-col min-h-screen">
+
+    <nav class="bg-white shadow-sm sticky top-0 z-50 px-6 py-4 border-b border-gray-100">
+        <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+            <div onclick="navigasiKe('halaman-beranda')" class="text-2xl font-bold text-green-600 tracking-tight cursor-pointer select-none">TokoKeren</div>
+            
+            <div class="flex-1 max-w-2xl hidden md:block">
+                <div class="relative">
+                    <input type="text" placeholder="Cari barang keren di sini..." class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-green-500 focus:ring-1 focus:ring-green-500 transition-all text-sm">
+                </div>
+            </div>
+
+            <div class="flex items-center gap-6 font-medium text-sm">
+                <div onclick="navigasiKe('halaman-keranjang')" class="relative text-gray-600 hover:text-green-600 transition cursor-pointer select-none">
+                    <span>Keranjang</span>
+                    <span id="cart-count" class="absolute -top-2 -right-4 bg-red-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full hidden">0</span>
+                </div>
+                <div onclick="navigasiKe('halaman-masuk')" class="text-gray-600 hover:text-green-600 transition cursor-pointer select-none">Masuk</div>
+                <div onclick="navigasiKe('halaman-daftar')" class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition font-semibold shadow-sm cursor-pointer select-none">Daftar</div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-4 py-8 flex-grow w-full">
+        
+        <section id="halaman-beranda" class="halaman-dinamis">
+            <div class="bg-gradient-to-r from-green-500 to-emerald-600 rounded-2xl p-8 md:p-12 text-white mb-10 shadow-md">
+                <div class="max-w-md">
+                    <span class="bg-green-700/50 text-xs px-3 py-1 rounded-full font-semibold uppercase tracking-wider">Promo Bulan Ini</span>
+                    <h1 class="text-3xl md:text-4xl font-bold mt-3 mb-4 leading-tight">Belanja Puas, Diskon Pas Di Dompet!</h1>
+                    <p class="text-green-100 mb-6 text-sm md:text-base">Dapatkan gratis ongkir ke seluruh Indonesia dan cashback hingga 50%.</p>
+                    <button class="bg-white text-green-700 px-6 py-2.5 rounded-lg font-bold hover:bg-gray-100 transition shadow-sm text-sm">Cek Sekarang</button>
+                </div>
+            </div>
+
+            <div class="mb-10">
+                <h2 class="text-xl font-bold mb-4 text-gray-900">Kategori Pilihan</h2>
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4">
+                    <div class="bg-white p-4 rounded-xl border border-gray-100 text-center hover:shadow-md transition cursor-pointer active:scale-95">
+                        <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-2 text-xl">📱</div>
+                        <p class="text-xs font-semibold">Gadget</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl border border-gray-100 text-center hover:shadow-md transition cursor-pointer active:scale-95">
+                        <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-2 text-xl">💻</div>
+                        <p class="text-xs font-semibold">Elektronik</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl border border-gray-100 text-center hover:shadow-md transition cursor-pointer active:scale-95">
+                        <div class="w-12 h-12 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-2 text-xl">👕</div>
+                        <p class="text-xs font-semibold">Fashion</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl border border-gray-100 text-center hover:shadow-md transition cursor-pointer active:scale-95">
+                        <div class="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-2 text-xl">💄</div>
+                        <p class="text-xs font-semibold">Kecantikan</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl border border-gray-100 text-center hover:shadow-md transition cursor-pointer active:scale-95">
+                        <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-2 text-xl">⚽</div>
+                        <p class="text-xs font-semibold">Olahraga</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl border border-gray-100 text-center hover:shadow-md transition cursor-pointer active:scale-95">
+                        <div class="w-12 h-12 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-2 text-xl">🏠</div>
+                        <p class="text-xs font-semibold">Rumah Tangga</p>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <div class="flex justify-between items-center mb-4">
+                    <h2 class="text-xl font-bold text-gray-900">Rekomendasi Untukmu</h2>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+                    <div onclick="bukaDetail('Smartphone Flagship Spek Dewa', 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=500&q=80', 'Rp 4.500.000')" class="bg-white rounded-xl border border-gray-200 overflow-hidden hover:shadow-lg transition-all group cursor-pointer flex flex-col justify-between active:translate-y-0.5">
+                        <div class="w-full h-40 overflow-hidden bg-gray-100">
+                            <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=500&q=80" alt="Smartphone" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                        </div>
+                        <div class="p-3">
+                            <span class="bg-red-100 text-red-600 text-[10px] font-bold px-1.5 py-0.5 rounded">Grosir</span>
+                            <h3 class="text-sm text-gray-700 mt-1 line-clamp-2">Smartphone Flagship Spek Dewa RAM 12GB</h3>
+                            <p class="text-base font-bold text-gray-900 mt-1">Rp 4.500.000</p>
+                        </div>
+                        <div class="p-3 pt-0">
+                            <button onclick="event.stopPropagation(); tambahKeKeranjang('Smartphone', 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=500&q=80', 4500000)" class="w-full border border-green-600 text-green-600 text-xs py-2 rounded-lg font-bold hover:bg-green-50 transition">
+                                + Keranjang
+                            </button>
+                        </div>
+                    </div>
+                    <div onclick="bukaDetail('Sepatu Sneakers Casual Pria', 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=500&q=80', 'Rp 299.000')" class="bg-white rounded-xl border border-gray-200 overflow-hidden hover:shadow-lg transition-all group cursor-pointer flex flex-col justify-between active:translate-y-0.5">
+                        <div class="w-full h-40 overflow-hidden bg-gray-100">
+                            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=500&q=80" alt="Sepatu" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                        </div>
+                        <div class="p-3">
+                            <span class="bg-green-100 text-green-600 text-[10px] font-bold px-1.5 py-0.5 rounded">Diskon 20%</span>
+                            <h3 class="text-sm text-gray-700 mt-1 line-clamp-2">Sepatu Sneakers Casual Pria Keren</h3>
+                            <p class="text-base font-bold text-gray-900 mt-1">Rp 299.000</p>
+                        </div>
+                        <div class="p-3 pt-0">
+                            <button onclick="event.stopPropagation(); tambahKeKeranjang('Sepatu Sneakers', 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=500&q=80', 299000)" class="w-full border border-green-600 text-green-600 text-xs py-2 rounded-lg font-bold hover:bg-green-50 transition">
+                                + Keranjang
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="halaman-detail" class="halaman-dinamis hidden">
+            <button onclick="navigasiKe('halaman-beranda')" class="mb-6 flex items-center text-sm font-semibold text-green-600 hover:text-green-700">
+                ← Kembali ke Beranda
+            </button>
+            <div class="bg-white border border-gray-200 rounded-2xl p-6 shadow-sm grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="w-full h-80 md:h-96 rounded-xl overflow-hidden bg-gray-100">
+                    <img id="detail-img" src="" class="w-full h-full object-cover">
+                </div>
+                <div class="flex flex-col justify-between">
+                    <div>
+                        <span class="bg-green-100 text-green-600 text-xs font-bold px-2.5 py-1 rounded">Kondisi Baru</span>
+                        <h1 id="detail-title" class="text-2xl font-bold text-gray-900 mt-3"></h1>
+                        <p id="detail-price" class="text-3xl font-extrabold text-green-600 mt-2"></p>
+                        <div class="border-t border-gray-100 my-6 pt-4">
+                            <h3 class="font-bold text-gray-800 mb-2">Informasi Produk</h3>
+                            <p class="text-sm text-gray-500 leading-relaxed">Ini adalah produk unggulan terpilih dengan penilaian sangat baik dari pelanggan. Barang dikemas dengan standar keamanan tinggi dan bergaransi resmi.</p>
+                        </div>
+                    </div>
+                    <button id="detail-btn-beli" class="w-full bg-green-600 text-white font-bold py-3 rounded-xl hover:bg-green-700 transition shadow-sm mt-4">
+                        + Tambah Ke Keranjang Belanja
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section id="halaman-grid-cart" class="halaman-dinamis hidden">
+            <h2 class="text-2xl font-bold text-gray-900 mb-6">Keranjang Belanja</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <div id="cart-items-container" class="lg:col-span-2 space-y-4">
+                    <div id="cart-empty" class="bg-white p-8 text-center rounded-xl border border-gray-200">
+                        <p class="text-gray-500 mb-4">Wah, keranjang belanjamu masih kosong!</p>
+                        <button onclick="navigasiKe('halaman-beranda')" class="bg-green-600 text-white px-5 py-2 rounded-lg text-sm font-semibold">Mulai Belanja</button>
+                    </div>
+                </div>
+                <div class="bg-white border border-gray-200 rounded-xl p-6 shadow-sm h-fit">
+                    <h3 class="font-bold text-gray-900 border-b border-gray-100 pb-3 mb-4">Ringkasan Belanja</h3>
+                    <div class="flex justify-between text-sm text-gray-600 mb-2">
+                        <span>Total Harga</span>
+                        <span id="summary-total">Rp 0</span>
+                    </div>
+                    <div class="flex justify-between text-sm text-gray-600 mb-4">
+                        <span>Biaya Pengiriman</span>
+                        <span class="text-green-600 font-medium">Gratis Ongkir</span>
+                    </div>
+                    <button onclick="alert('Terima kasih! Simulasi Checkout berhasil.')" class="w-full bg-green-600 text-white font-bold py-3 rounded-lg text-center text-sm block hover:bg-green-700 shadow-sm transition">Beli Sekarang</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="halaman-masuk" class="halaman-dinamis hidden">
+            <div class="max-w-md mx-auto bg-white border border-gray-200 rounded-2xl p-8 shadow-sm">
+                <h2 class="text-2xl font-bold text-gray-900 text-center mb-1">Masuk Akun</h2>
+                <p class="text-xs text-center text-gray-500 mb-6">Belum punya akun? <span onclick="navigasiKe('halaman-daftar')" class="text-green-600 font-semibold cursor-pointer hover:underline">Daftar sekarang</span></p>
+                <form onsubmit="event.preventDefault(); alert('Simulasi Login Berhasil!'); navigasiKe('halaman-beranda');" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Email</label>
+                        <input type="email" required placeholder="nama@email.com" class="w-full px-4 py-2.5 border border-gray-300 rounded-lg text-sm focus:outline-none focus:border-green-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Kata Sandi</label>
+                        <input type="password" required placeholder="••••••••" class="w-full px-4 py-2.5 border border-gray-300 rounded-lg text-sm focus:outline-none focus:border-green-500">
+                    </div>
+                    <button type="submit" class="w-full bg-green-600 text-white font-bold py-2.5 rounded-lg text-sm hover:bg-green-700 transition shadow-sm">Masuk</button>
+                </form>
+            </div>
+        </section>
+
+        <section id="halaman-daftar" class="halaman-dinamis hidden">
+            <div class="max-w-md mx-auto bg-white border border-gray-200 rounded-2xl p-8 shadow-sm">
+                <h2 class="text-2xl font-bold text-gray-900 text-center mb-1">Daftar Akun Baru</h2>
+                <p class="text-xs text-center text-gray-500 mb-6">Sudah punya akun? <span onclick="navigasiKe('halaman-masuk')" class="text-green-600 font-semibold cursor-pointer hover:underline">Masuk di sini</span></p>
+                <form onsubmit="event.preventDefault(); alert('Simulasi Pendaftaran Berhasil!'); navigasiKe('halaman-masuk');" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Nama Lengkap</label>
+                        <input type="text" required placeholder="Budi Santoso" class="w-full px-4 py-2.5 border border-gray-300 rounded-lg text-sm focus:outline-none focus:border-green-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Email</label>
+                        <input type="email" required placeholder="budi@email.com" class="w-full px-4 py-2.5 border border-gray-300 rounded-lg text-sm focus:outline-none focus:border-green-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Kata Sandi</label>
+                        <input type="password" required placeholder="Minimal 8 karakter" class="w-full px-4 py-2.5 border border-gray-300 rounded-lg text-sm focus:outline-none focus:border-green-500">
+                    </div>
+                    <button type="submit" class="w-full bg-green-600 text-white font-bold py-2.5 rounded-lg text-sm hover:bg-green-700 transition shadow-sm">Buat Akun Keren</button>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-white border-t border-gray-200 py-6 px-6 text-center text-sm text-gray-500 mt-auto">
+        <p>&copy; 2026 TokoKeren. Navigasi SPA Interaktif & UI Modern.</p>
+    </footer>
+
+    <script>
+        let listKeranjang = [];
+
+        // 1. Fungsi Utama Perpindahan Halaman (SPA)
+        function navigasiKe(idHalamanTarget) {
+            // Sembunyikan semua halaman terlebih dahulu
+            const semuaHalaman = document.querySelectorAll('.halaman-dinamis');
+            semuaHalaman.forEach(hlm => hlm.classList.add('hidden'));
+            
+            // Tampilkan halaman yang dituju
+            const target = document.getElementById(idHalamanTarget);
+            if(target) {
+                target.classList.remove('hidden');
+            }
+            
+            // Scroll otomatis ke atas layar setiap ganti halaman
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+
+        // 2. Fungsi Ditambahkan ke Keranjang
+        function tambahKeKeranjang(nama, gambar, harga) {
+            listKeranjang.push({ nama, gambar, harga });
+            perbaruiUiKeranjang();
+            alert(`"${nama}" berhasil masuk keranjang!`);
+        }
+
+        // 3. Update Status UI angka di Navbar dan halaman Keranjang Belanja
+        function perbaruiUiKeranjang() {
+            // Update Angka Merah di Navbar
+            const badge = document.getElementById('cart-count');
+            badge.innerText = listKeranjang.length;
+            if(listKeranjang.length > 0) {
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+
+            // Update List Item di Halaman Keranjang
+            const container = document.getElementById('cart-items-container');
+            const infoKosong = document.getElementById('cart-empty');
+            
+            // Bersihkan item lama kecuali teks kosong bawaan
+            container.innerHTML = '';
+            
+            if(listKeranjang.length === 0) {
+                container.appendChild(infoKosong);
+                document.getElementById('summary-total').innerText = "Rp 0";
+                return;
+            }
+
+            let totalHarga = 0;
+
+            listKeranjang.forEach((item, index) => {
+                totalHarga += item.harga;
+                const formatRupiah = new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(item.harga);
+                
+                const itemHtml = `
+                    <div class="bg-white p-4 rounded-xl border border-gray-200 flex items-center justify-between shadow-sm animate-fade-in">
+                        <div class="flex items-center gap-4">
+                            <img src="${item.gambar}" class="w-16 h-16 object-cover rounded-lg">
+                            <div>
+                                <h4 class="text-sm font-bold text-gray-800">${item.nama}</h4>
+                                <p class="text-sm font-semibold text-green-600 mt-1">${formatRupiah}</p>
+                            </div>
+                        </div>
+                        <button onclick="hapusDariKeranjang(${index})" class="text-xs font-bold text-red-500 hover:text-red-700 bg-red-50 px-3 py-1.5 rounded-lg transition">Hapus</button>
+                    </div>
+                `;
+                container.innerHTML += itemHtml;
+            });
+
+            document.getElementById('summary-total').innerText = new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(totalHarga);
+        }
+
+        function hapusDariKeranjang(index) {
+            listKeranjang.splice(index, 1);
+            perbaruiUiKeranjang();
+        }
+
+        // 4. Fungsi Mengisi Konten Hal
